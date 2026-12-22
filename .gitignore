@@ -1,0 +1,5 @@
+work/
+sdss_input/
+__pycache__/
+.pytest_cache/
+*.pyc

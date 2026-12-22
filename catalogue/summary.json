@@ -1,0 +1,58 @@
+{
+  "dr16q": 750414,
+  "with_good_desi_spectrum": 336501,
+  "quasar_in_both": 327715,
+  "control_random": {
+    "tried": 1891,
+    "right": 1550,
+    "wrong": 0,
+    "undecided": 341
+  },
+  "control_line_confusion": {
+    "tried": 2000,
+    "right": 1659,
+    "wrong": 0,
+    "undecided": 341
+  },
+  "disagreements": {
+    "undecided": 937,
+    "desi": 682,
+    "dr16q": 158
+  },
+  "corrected_by_wu_shen": 320,
+  "corrected_by_milliquas": 283,
+  "dr16q_right_but_later_catalogue_has_desi_z": 1,
+  "uncorrected": 279,
+  "removed_by_eye": 3,
+  "listed": 276,
+  "listed_wu_shen": {
+    "dr16q": 260,
+    "other": 16
+  },
+  "listed_milliquas": {
+    "dr16q": 143,
+    "not_listed": 125,
+    "other": 8
+  },
+  "listed_quasarnet": {
+    "desi": 208,
+    "other": 38,
+    "dr16q": 21,
+    "none": 9
+  },
+  "listed_redshift_source": {
+    "PIPE": 162,
+    "VI": 107,
+    "DR6Q_HW": 5,
+    "DR7QV_SCH": 2
+  },
+  "listed_sdss_warning": {
+    "warning": 196,
+    "no_warning": 73,
+    "no_value": 7
+  },
+  "listed_eye_check": {
+    "clear": 264,
+    "weak": 12
+  }
+}
