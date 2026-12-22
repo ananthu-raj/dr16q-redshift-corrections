@@ -37,7 +37,7 @@ def main():
     t = pd.read_pickle("work/targets.pkl")
     with open("work/spectra.pkl", "rb") as f:
         spectra = pickle.load(f)
-    rng, summary = np.random.default_rng(5), {}
+    rng, summary, tried = np.random.default_rng(5), {}, []
     bad, good = t[t["set"] == "disagree"].reset_index(drop=True), t[t["set"] == "control"]
     wrong = {"random": rng.permutation(np.resize(bad.z.values, len(good))),
              "line_confusion": np.array([confused(z, rng) for z in good.desi_z])}
@@ -47,12 +47,14 @@ def main():
             use = np.isfinite(z_wrong) & (velocity(z_wrong, good.desi_z) > DV_LIST)
             jobs = [(spectra[i], a, b) for i, a, b in zip(good.TARGETID[use], good.desi_z[use], z_wrong[use])]
             v = pd.Series([r[0] for r in pool.map(judge, jobs, chunksize=25)])
+            tried.append(good[use].assign(kind=kind, z_wrong=z_wrong[use], verdict=v.values))
             summary[f"control_{kind}"] = {"tried": len(v), "right": int((v == "a").sum()),
                                           "wrong": int((v == "b").sum()), "undecided": int((v == "unclear").sum())}
         jobs = [(spectra[i], a, b) for i, a, b in zip(bad.TARGETID, bad.desi_z, bad.z)]
         r = pd.DataFrame(list(pool.map(judge, jobs, chunksize=25)), columns=names)
     r["verdict"] = r.verdict.map({"a": "desi", "b": "dr16q", "unclear": "undecided"})
     pd.concat([bad, r], axis=1).to_pickle("work/judged.pkl")
+    pd.concat(tried).to_pickle("work/controls.pkl")
     summary["disagreements"] = r.verdict.value_counts().to_dict()
     Path("work/line_test.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary, indent=2))

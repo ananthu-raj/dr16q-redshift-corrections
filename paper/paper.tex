@@ -1,0 +1,133 @@
+\documentclass[twocolumn]{aastex631}
+\usepackage{needspace}
+\input{numbers}
+\newcommand{\kms}{\ensuremath{\mathrm{km\,s^{-1}}}}
+\newcommand{\repo}{\url{https://github.com/ananthu-raj/dr16q-redshift-corrections}}
+\shorttitle{Candidate DR16Q redshift corrections}
+\shortauthors{Raj}
+
+\begin{document}
+
+\title{Candidate Redshift Corrections for \nListed\ Quasars in the SDSS DR16 Catalog from DESI DR1 Spectra}
+
+\author{Ananthu Raj}
+\affiliation{Independent researcher}
+
+\begin{abstract}
+The Sloan Digital Sky Survey (SDSS) DR16 quasar catalog (DR16Q) lists \nTotal\ quasars, and a small number of them have a badly wrong redshift. I compare DR16Q with Data Release 1 of the Dark Energy Spectroscopic Instrument (DESI). For \nDisagree\ objects that both surveys call quasars, the redshifts differ by more than 10,000\,\kms. A test based on emission lines that only one of the two redshifts can explain favors DESI for \nDesiRight\ of them and DR16Q for \nSdssRight, and leaves \nUndecided\ undecided. On quasars with a known redshift the test gave no wrong answer in \nTrials\ trials. After removing cases that two later catalogs already corrected, and cases with weak evidence, \nListed\ candidate corrections remain. Of these, \nMixups\ match one emission line taken for another (about \nChancePercent\% would by chance), most often C\,\textsc{iv} for Mg\,\textsc{ii}. SDSS had already set a warning on \nWarned\ of the \nListed. The spectra have not yet been reviewed by a person, so the list should be used as a set of candidates. The list, the spectra to check and the code are public.
+\end{abstract}
+
+\keywords{Quasars (1319) --- Redshift surveys (1378) --- Catalogs (205) --- Astronomy data analysis (1858)}
+
+\section{Introduction} \label{sec:intro}
+
+DR16Q \citep{Lyke2020} is the final quasar catalog of SDSS-IV and one of the largest samples of spectroscopically confirmed quasars. Most of its redshifts are reliable, but automated fits sometimes take one broad emission line for another, which shifts the redshift by a large amount. Such errors matter little for the statistics of the whole catalog. They matter for studies of single objects, for searches for rare quasars, and when the redshifts are used as training labels.
+
+Several works have dealt with these errors. \citet{Flesch2021} examined DR16Q for the Milliquas catalog and replaced 1,259 pipeline redshifts with values from the QuasarNET neural network. \citet{WuShen2022} remeasured the redshifts of all DR16Q quasars and found about 1,900 that differ from DR16Q by more than 10,000\,\kms. \citet{Jha2026} inspected DR16Q quasars at $z>5$ and confirmed 125 as objects at lower redshift. The last two works used the SDSS spectra themselves.
+
+DESI has now observed many of the same quasars again. \citet{WuShen2026} compared the two surveys and found that at most 0.2\% of the common quasars differ by more than 5,000\,\kms, with the DESI values generally more reliable. They do not list the objects. This note tests such cases one by one with the DESI spectra and lists those that neither \citet{WuShen2022} nor Milliquas~v8 \citep{Flesch2023} has corrected.
+
+\section{Data} \label{sec:data}
+
+I matched all \nTotal\ entries of DR16Q to the redshift catalogs of DESI DR1 \citep{DESIDR1} within $1''$. I kept DESI targets with no redshift warning (\texttt{ZWARN}\,=\,0) and no fiber problem (\texttt{COADD\_FIBERSTATUS}\,=\,0). Where a quasar has several DESI entries, I used the one with the largest \texttt{DELTACHI2}. This gives \nMatched\ quasars with a good DESI spectrum, of which DESI classifies \nBoth\ as quasars. DESI redshifts come from template fits; for quasars, \citet{Brodzeller2023} describe the templates and \citet{Alexander2023} the visual checks.
+
+The velocity difference is
+\begin{equation}
+\Delta v = c\,\frac{|z_{\rm DR16Q}-z_{\rm DESI}|}{1+z_{\rm DESI}} .
+\end{equation}
+I call a difference catastrophic if $\Delta v > 10{,}000$\,\kms, the same limit as \citet{WuShen2022}. There are \nDisagree\ such quasars. Objects that DESI classifies as a galaxy or star are not studied here.
+
+\newpage
+\section{Emission-line test} \label{sec:test}
+
+\subsection{Method}
+
+The test asks which of the two redshifts explains the lines in the DESI spectrum. A line that falls at the right place for both redshifts proves nothing, so the decision rests on lines that only one of them explains.
+
+For each redshift I fit Ly$\alpha$, C\,\textsc{iv}, C\,\textsc{iii}], Mg\,\textsc{ii}, H$\beta$ and H$\alpha$, and the narrow lines [O\,\textsc{ii}]\,$\lambda$3728 and [O\,\textsc{iii}]\,$\lambda$5008, where they fall in the spectrum. Each fit is a Gaussian on a quadratic continuum. Broad lines are tried with widths $\sigma$ of 900, 1,800 and 3,500\,\kms\ and offsets of 0 and $\pm1{,}500$\,\kms; narrow lines with 120 and 250\,\kms\ and offsets of 0 and $\pm300$\,\kms. Pixels at 5570--5585\,\AA\ and 7590--7700\,\AA\ are ignored because of sky and telluric features. The best fit counts as a detection if its signal-to-noise ratio is above 6. A detected line belongs to one redshift only if the other redshift has no detected line within 1.5\% in wavelength.
+
+A redshift wins if (1) at least two of its lines are detected, (2) at least one of them belongs to it only, and (3) the other redshift has no line of its own. Otherwise the case stays undecided.
+
+\subsection{Performance on known cases} \label{sec:control}
+
+I tested the method on 2,000 quasars for which DESI and DR16Q agree within 2,000\,\kms, chosen to have the same distribution of brightness as the disagreements. Each time the test had to choose between the agreed redshift and a wrong one.
+
+With wrong redshifts drawn from the DR16Q values of the disagreements (\nRandomTried\ usable trials), the test was right \nRandomRight\ times and undecided \nRandomUndecided\ times. With wrong redshifts built by taking one strong line of the quasar for another (\nConfusedTried\ trials), it was right \nConfusedRight\ times and undecided \nConfusedUndecided\ times. It was never wrong (Figure~\ref{fig:outcomes}a). An earlier run with another random sample gave one wrong answer in 3,914 trials. The two kinds of trial use the same quasars and are not independent.
+
+\begin{figure*}
+\plotone{outcomes.pdf}
+\caption{Result of the emission-line test against observed DESI $r$ magnitude. (a) Trials with a known answer: the agreed redshift against a wrong one. (b) The \nDisagree\ quasars on which DR16Q and DESI disagree. Numbers above the bars give the objects or trials per bin. The legends count all cases, including \nNoMagKnown\ trials and \nNoMagDisagree\ disagreements without an $r$ flux, which are not in the bars. \label{fig:outcomes}}
+\end{figure*}
+
+These trials use ordinary quasars. The disagreements contain more unusual spectra, so the true error rate for them can be higher. One mistake is known: for SDSS J231613.07+313752.7 the test favored the DR16Q redshift of 4.77, but the spectrum shows no drop in flux blueward of the supposed Ly$\alpha$ line, which rules this value out. It is a quasar with strong absorption, for which Milliquas gives $z=1.51$. It is not on the list.
+
+\section{Results} \label{sec:results}
+
+\subsection{Selection of the list}
+
+Of the \nDisagree\ disagreements, the test favors DESI for \nDesiRight, DR16Q for \nSdssRight, and leaves \nUndecided\ undecided (Figure~\ref{fig:outcomes}b). The undecided fraction is much larger than in the known cases. I did not study the reasons; noise, weak lines and absorption are likely ones.
+
+I then removed every quasar for which a later catalog already has the DESI redshift to within 5,000\,\kms. \citet{WuShen2022}, in the table version of 2024 May, corrected \nFixedWu\ of the \nDesiRight, and Milliquas~v8 corrected \nFixedMq. Together they corrected \nFixedAny, which leaves \nLeft.
+
+All \nLeft\ spectra were then inspected with AI software. \nListed\ were judged clear, \nWeak\ weak and \nDropped\ doubtful. The main list holds the \nListed\ clear cases. The \nWeak\ weak cases are in a separate file and should not be used as corrections. The doubtful cases were dropped. This inspection was not blind, because both redshifts were known, and no person has repeated it.
+
+\subsection{Properties} \label{sec:properties}
+
+Figure~\ref{fig:redshifts} compares the two redshifts. For \nMixups\ of the \nListed\ quasars (\nMixupPercent\%) the DR16Q value is what one would get by taking one strong line for another, to within 1.5\% in wavelength. With 30 possible pairs of lines some matches happen by chance: if the DR16Q redshifts are shuffled among the listed quasars, about \nChancePercent\% match. The excess and the clear tracks in the figure suggest that line confusion is the main cause. The most common case is C\,\textsc{iv} taken for Mg\,\textsc{ii}. Figure~\ref{fig:examples} shows examples of the five most common mix-ups.
+
+\begin{figure*}
+\plotone{redshifts.pdf}
+\caption{(a) DR16Q against DESI redshift for the \nListed\ listed quasars. Dashed lines show where a quasar falls if one line is taken for another; the numbers refer to panel (b). (b) Number of quasars for each mix-up. ``C\,\textsc{iv} as Mg\,\textsc{ii}'' means that C\,\textsc{iv} was taken for Mg\,\textsc{ii}. Each quasar is assigned to the closest pair of lines. \label{fig:redshifts}}
+\end{figure*}
+
+\begin{figure*}
+\plotone{examples.pdf}
+\caption{DESI spectra of five listed quasars, one for each of the five most common mix-ups. Lines are marked at the DESI redshift (blue, solid) and at the DR16Q redshift (red, dashed). In each case one strong line fits both redshifts, and at least one other line fits only the DESI value. Of each kind, the quasar with the largest \texttt{DELTACHI2} is shown. \label{fig:examples}}
+\end{figure*}
+
+QuasarNET \citep{BuscaBalland2018}, whose redshifts from the SDSS spectra are part of DR16Q, gives a separate check. Within 5,000\,\kms\ it agrees with DESI for \nQnDesi\ of the \nListed\ quasars and with the DR16Q redshift for \nQnSdss. It gives a third value for \nQnOther\ and none for \nQnNone.
+
+The later catalogs still carry most of these errors. The values of \citet{WuShen2022} agree with DR16Q for \nWuSame\ quasars and give a third redshift for \nWuOther. Milliquas agrees with DR16Q for \nMqSame, gives a third redshift for \nMqOther, and has no entry within $1\farcs5$ for \nMqAbsent.
+
+SDSS itself had set a pipeline warning (\texttt{ZWARNING}\,$>0$) on \nWarned\ of the \nListed; \nUnwarned\ have none and \nNoFlag\ have no value. Users who remove all quasars with a warning avoid most of these errors. This costs \nAgreeingPercent\% of the quasars on which both surveys agree within 2,000\,\kms\ (\nAgreeingWarned\ of \nAgreeing). The wrong redshifts come from the SDSS pipeline in \nPipe\ cases and from visual inspection in \nVisual.
+
+\subsection{The list}
+
+Table~\ref{tab:list} shows the first ten entries. The full table is available in the repository at \repo. It also gives the redshifts of the other catalogs and which of the two values each one supports.
+
+\begin{deluxetable*}{lcccclcc}
+\tablecaption{Candidate redshift corrections (first ten of \nListed) \label{tab:list}}
+\tablehead{\colhead{SDSS name} & \colhead{Plate-MJD-Fiber} & \colhead{$z_{\rm DR16Q}$} & \colhead{$z_{\rm DESI}$} & \colhead{DESI \texttt{TARGETID}} & \colhead{Deciding lines} & \colhead{$z_{\rm QN}$} & \colhead{\texttt{ZWARNING}}}
+\startdata
+\input{table}
+\enddata
+\tablecomments{$z_{\rm DESI}$ is the proposed redshift. Deciding lines are those detected at the DESI redshift that the DR16Q redshift does not explain. $z_{\rm QN}$ is the QuasarNET redshift in DR16Q.}
+\end{deluxetable*}
+
+\needspace{6\baselineskip}
+\section{Limits} \label{sec:limits}
+
+\begin{itemize}
+\item These are candidates. The repository shows the spectra of the \nWeak\ weak cases and of 30 random entries of the main list, and asks readers to report what they see.
+\item The list is not complete. It covers only quasars in DESI DR1, \nUndecided\ cases are undecided, and disagreements in class were not studied.
+\item It is small: \nListed\ of \nTotal\ quasars, or 0.04\%. It does not change results that rest on the whole catalog.
+\item The test decides which redshift is right, not its exact value. For broad or absorbed lines the DESI redshift can itself be slightly off.
+\item The \nSdssRight\ cases that favor DR16Q were not inspected and should not be read as a list of DESI errors.
+\end{itemize}
+
+\section{Summary}
+
+For \nListed\ DR16Q quasars, the DESI DR1 spectrum favors a very different redshift, and two later catalogs have not made this change. Most cases match one emission line taken for another, and most already carry an SDSS warning. Anyone who uses one of these quasars individually should check its spectrum and consider the DESI value.
+
+\begin{acknowledgments}
+AI software was used to write the analysis code, to inspect the spectra as described in Section~\ref{sec:results}, and to draft this text.
+
+This research used data obtained with the Dark Energy Spectroscopic Instrument (DESI), which is managed by Lawrence Berkeley National Laboratory. DESI data are released under the CC BY 4.0 license. The full acknowledgment at \url{https://data.desi.lbl.gov/doc/acknowledgments/} applies to this work. Funding for SDSS-IV was provided by the Alfred P. Sloan Foundation, the U.S. Department of Energy Office of Science, and the participating institutions. This research used the VizieR catalogue access tool, CDS, Strasbourg, France. This work is not affiliated with DESI or SDSS.
+\end{acknowledgments}
+
+\software{Astropy \citep{Astropy2022}, NumPy \citep{Harris2020}, SciPy \citep{Virtanen2020}, pandas, Matplotlib}
+
+\bibliography{references}{}
+\bibliographystyle{aasjournal}
+
+\end{document}
