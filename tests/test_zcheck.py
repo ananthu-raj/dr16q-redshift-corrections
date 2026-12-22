@@ -65,10 +65,12 @@ def test_parse_vizier():
     assert parse(text).values.tolist() == [["1", "2"], ["3", "4"]]
 
 
-def test_published_list_is_consistent():
-    c = pd.read_csv("catalogue/dr16q_redshift_corrections.csv")
+@pytest.mark.parametrize("name, verdict", [("dr16q_redshift_corrections", "clear"), ("weak_candidates", "weak")])
+def test_published_lists_are_consistent(name, verdict):
+    c = pd.read_csv(f"catalogue/{name}.csv")
     assert c.desi_targetid.is_unique and not c.duplicated(["sdss_plate", "sdss_mjd", "sdss_fiber"]).any()
     assert (velocity(c.dr16q_z, c.desi_z) > 10000).all()
     assert not c.wu_shen_agrees_with.eq("desi").any() and not c.milliquas_agrees_with.eq("desi").any()
     assert c.lines_only_desi_z_explains.notna().all()
-    assert c.eye_check.isin(["clear", "weak"]).all()
+    eye = pd.read_csv("review/eye_check.csv")
+    assert set(c.desi_targetid) == set(eye.desi_targetid[eye.verdict == verdict])

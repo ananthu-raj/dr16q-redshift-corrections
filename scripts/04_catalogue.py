@@ -89,7 +89,9 @@ def main():
     if left.eye_check.isna().any():
         raise SystemExit(f"not yet checked by eye: {left.TARGETID[left.eye_check.isna()].tolist()}")
     s["uncorrected"], s["removed_by_eye"] = len(left), int((left.eye_check == "doubtful").sum())
-    c = left[left.eye_check != "doubtful"].sort_values("RAJ2000")
+    left = left.sort_values("RAJ2000")
+    c, weak = left[left.eye_check == "clear"], left[left.eye_check == "weak"]
+    s["weak_candidates"] = len(weak)
     s["listed"] = len(c)
     for k in ("wu_shen", "milliquas", "quasarnet"):
         s[f"listed_{k}"] = c[k].value_counts().to_dict()
@@ -97,18 +99,17 @@ def main():
     # ZWARNING: 0 is no warning, above 0 a warning, -1 no value (older SDSS spectra)
     s["listed_sdss_warning"] = {"warning": int((c.q_zPipe > 0).sum()), "no_warning": int((c.q_zPipe == 0).sum()),
                                 "no_value": int((c.q_zPipe < 0).sum())}
-    s["listed_eye_check"] = c.eye_check.value_counts().to_dict()
     cols = {"SDSS": "sdss_name", "RAJ2000": "ra", "DEJ2000": "dec", "Plate": "sdss_plate", "MJD": "sdss_mjd",
             "Fiber": "sdss_fiber", "z": "dr16q_z", "r_z": "dr16q_z_source", "q_zPipe": "sdss_zwarning",
             "desi_z": "desi_z", "TARGETID": "desi_targetid", "program": "desi_program", "DELTACHI2": "desi_deltachi2",
             "lines_desi_z": "lines_at_desi_z", "only_desi_z": "lines_only_desi_z_explains",
             "Z_SYS": "wu_shen_z", "wu_shen": "wu_shen_agrees_with", "milliquas_z": "milliquas_z",
-            "milliquas": "milliquas_agrees_with", "zQN": "quasarnet_z", "quasarnet": "quasarnet_agrees_with",
-            "eye_check": "eye_check"}
+            "milliquas": "milliquas_agrees_with", "zQN": "quasarnet_z", "quasarnet": "quasarnet_agrees_with"}
     out = Path("catalogue")
     out.mkdir(exist_ok=True)
-    c[list(cols)].rename(columns=cols).round({"desi_z": 5, "desi_deltachi2": 1, "wu_shen_z": 5}).to_csv(
-        out / "dr16q_redshift_corrections.csv", index=False)
+    for table, name in ((c, "dr16q_redshift_corrections.csv"), (weak, "weak_candidates.csv")):
+        table[list(cols)].rename(columns=cols).round({"desi_z": 5, "desi_deltachi2": 1, "wu_shen_z": 5}).to_csv(
+            out / name, index=False)
     (out / "summary.json").write_text(json.dumps(s, indent=2) + "\n")
     print(json.dumps(s, indent=2))
 

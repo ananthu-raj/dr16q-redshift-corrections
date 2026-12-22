@@ -34,7 +34,7 @@ def main():
         a.plot(x, (1 + x) * BROAD[true] / BROAD[taken] - 1, color=GREY, lw=0.7, ls="--", zorder=1)
     a.scatter(c.desi_z, c.dr16q_z, s=9, color=BLUE, alpha=0.7, lw=0, zorder=2)
     a.set(xlim=(0.4, 3.6), ylim=(0, 7.1), xlabel="Redshift from DESI", ylabel="Redshift in DR16Q",
-          title=f"{len(c)} wrong redshifts")
+          title=f"{len(c)} candidate corrections")
     a.text(3.55, 3.75, "equal", ha="right", fontsize=7)
 
     # a well exposed example of the most common mix-up: C IV taken for Mg II

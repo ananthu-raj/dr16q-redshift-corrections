@@ -24,35 +24,32 @@
   "dr16q_right_but_later_catalogue_has_desi_z": 1,
   "uncorrected": 279,
   "removed_by_eye": 3,
-  "listed": 276,
+  "weak_candidates": 12,
+  "listed": 264,
   "listed_wu_shen": {
-    "dr16q": 260,
-    "other": 16
+    "dr16q": 249,
+    "other": 15
   },
   "listed_milliquas": {
-    "dr16q": 143,
-    "not_listed": 125,
+    "dr16q": 136,
+    "not_listed": 120,
     "other": 8
   },
   "listed_quasarnet": {
-    "desi": 208,
-    "other": 38,
+    "desi": 200,
+    "other": 34,
     "dr16q": 21,
     "none": 9
   },
   "listed_redshift_source": {
-    "PIPE": 162,
-    "VI": 107,
+    "PIPE": 157,
+    "VI": 100,
     "DR6Q_HW": 5,
     "DR7QV_SCH": 2
   },
   "listed_sdss_warning": {
-    "warning": 196,
-    "no_warning": 73,
+    "warning": 186,
+    "no_warning": 71,
     "no_value": 7
-  },
-  "listed_eye_check": {
-    "clear": 264,
-    "weak": 12
   }
 }
