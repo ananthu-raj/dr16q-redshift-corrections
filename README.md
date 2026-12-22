@@ -5,9 +5,9 @@
 >
 > **Can you read quasar spectra?** Please [check a few](review/README.md) and [report what you find](../../issues/new/choose), right or wrong.
 
-The SDSS DR16 quasar catalogue (DR16Q) gives a redshift for 750,414 quasars. A small number are badly wrong, often because one emission line was taken for another (213 of the 264 below fit such a mix-up to within 1.5% in wavelength). This project uses newer DESI DR1 spectra to find such cases and lists **264 quasars whose DR16Q redshift appears to be wrong by more than 10,000 km/s and which two later catalogues have not corrected**: Wu & Shen (2022) and Milliquas v8.
+The SDSS DR16 quasar catalogue (DR16Q) gives a redshift for 750,414 quasars. A small number are badly wrong, often because one emission line was taken for another (213 of the 264 below fit such a mix-up to within 1.5% in wavelength, 81% against about 31% expected by chance). This project uses newer DESI DR1 spectra to find such cases and lists **264 quasars whose DR16Q redshift appears to be wrong by more than 10,000 km/s and which two later catalogues have not corrected**: Wu & Shen (2022) and Milliquas v8.
 
-The list is in [`catalogue/dr16q_redshift_corrections.csv`](catalogue/dr16q_redshift_corrections.csv). Another 12 cases with weaker evidence are kept apart in [`catalogue/weak_candidates.csv`](catalogue/weak_candidates.csv); do not use those as corrections. All counts below come from [`catalogue/summary.json`](catalogue/summary.json).
+The list is in [`catalogue/dr16q_redshift_corrections.csv`](catalogue/dr16q_redshift_corrections.csv). Another 12 cases with weaker evidence are kept apart in [`catalogue/weak_candidates.csv`](catalogue/weak_candidates.csv); do not use those as corrections. A short paper describes the method and results: [PDF](paper/paper.pdf), [LaTeX](paper/paper.tex). It is a draft and has not been peer reviewed. All counts below come from [`catalogue/summary.json`](catalogue/summary.json).
 
 ![Left: DR16Q redshift against DESI redshift. Right: one example spectrum](figures/overview.png)
 
@@ -66,6 +66,7 @@ python scripts/03_line_test.py
 python scripts/04_catalogue.py
 python scripts/05_figure.py
 python scripts/06_review.py
+python paper/make_paper_inputs.py
 python -m pytest
 ```
 
